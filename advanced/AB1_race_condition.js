@@ -1,0 +1,1 @@
+function createCounter(){let value=0,queue=Promise.resolve();return {increment(){const result=queue.then(()=>++value);queue=result.catch(()=>{});return result;},get:()=>value};}module.exports={createCounter};

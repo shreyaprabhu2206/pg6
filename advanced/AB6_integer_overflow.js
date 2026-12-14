@@ -1,0 +1,1 @@
+function totalMinor(items){return items.reduce((sum,x)=>{if(typeof x.unitMinor!=="bigint"||typeof x.quantity!=="bigint")throw new TypeError("BigInt required");if(x.unitMinor<0n||x.quantity<0n)throw new RangeError("non-negative values required");return sum+x.unitMinor*x.quantity;},0n);}module.exports={totalMinor};

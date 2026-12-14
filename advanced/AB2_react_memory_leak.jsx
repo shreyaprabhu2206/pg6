@@ -1,0 +1,2 @@
+import {useEffect,useState} from "react";
+export function ResizeClock(){const [width,setWidth]=useState(window.innerWidth);useEffect(()=>{const update=()=>setWidth(window.innerWidth);window.addEventListener("resize",update);const timer=setInterval(update,1000);return()=>{window.removeEventListener("resize",update);clearInterval(timer);};},[]);return <output>{width}px</output>;}

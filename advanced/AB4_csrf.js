@@ -1,0 +1,1 @@
+function requireCsrf(req,res,next){if(["GET","HEAD","OPTIONS"].includes(req.method))return next();const actual=req.get("csrf-token"),expected=req.session?.csrfToken;if(!actual||!expected||actual!==expected)return res.status(403).json({error:"Request could not be verified"});return next();}module.exports={requireCsrf};
